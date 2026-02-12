@@ -3,12 +3,12 @@ import { ArrowRight, ExternalLink, Github } from "lucide-react";
 const projects = [
   {
     id: 1,
-    title: "SaaS Landing Page",
-    description: "A beautiful landing page app using React and Tailwind.",
+    title: "Notes App",
+    description: "A beautiful Notes app using React and Tailwind.",
     image: "/projects/project1.png",
-    tags: ["React", "TailwindCSS", "Supabase"],
-    demoUrl: "#",
-    githubUrl: "#",
+    tags: ["React", "TailwindCSS",],
+    demoUrl: "https://notesappsher.netlify.app/",
+    githubUrl: "https://github.com/vikasweb3/Notes-app",
   },
   {
     id: 2,
@@ -16,9 +16,9 @@ const projects = [
     description:
       "Interactive analytics dashboard with data visualization and filtering capabilities.",
     image: "/projects/project2.png",
-    tags: ["TypeScript", "D3.js", "Next.js"],
-    demoUrl: "#",
-    githubUrl: "#",
+    tags: ["React", "TailwindCSS"],
+    demoUrl: "https://uiprojext.netlify.app/",
+    githubUrl: "https://github.com/vikasweb3/UI-project",
   },
   {
     id: 3,
@@ -26,9 +26,9 @@ const projects = [
     description:
       "Full-featured e-commerce platform with user authentication and payment processing.",
     image: "/projects/project3.png",
-    tags: ["React", "Node.js", "Stripe"],
-    demoUrl: "#",
-    githubUrl: "#",
+    tags: ["React", "CSS"],
+    demoUrl: "https://firstecommerc.netlify.app/",
+    githubUrl: "https://github.com/vikasweb3/react-ecommerce1",
   },
 ];
 
@@ -100,7 +100,7 @@ export const ProjectsSection = () => {
           <a
             className="cosmic-button w-fit flex items-center mx-auto gap-2"
             target="_blank"
-            href="https://github.com/machadop1407"
+            href="https://github.com/vikasweb3"
           >
             Check My Github <ArrowRight size={16} />
           </a>
