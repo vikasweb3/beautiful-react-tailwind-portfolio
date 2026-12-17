@@ -4,87 +4,61 @@
   --color-border: hsl(var(--border));
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
+  --color-hero: hsl(var(--hero));
+  --color-section: hsl(var(--section));
 
   --color-primary: hsl(var(--primary));
   --color-primary-foreground: hsl(var(--primary-foreground));
 
   --color-card: hsl(var(--card));
-
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-pulse-subtle: pulse-subtle 4s ease-in-out infinite;
-  --animate-fade-in: fade-in 0.7s ease-out forwards;
-  --animate-fade-in-delay-1: fade-in 0.7s ease-out 0.2s forwards;
-  --animate-fade-in-delay-2: fade-in 0.7s ease-out 0.4s forwards;
-  --animate-fade-in-delay-3: fade-in 0.7s ease-out 0.6s forwards;
-  --animate-fade-in-delay-4: fade-in 0.7s ease-out 0.8s forwards;
-  --animate-meteor: meteor 5s linear infinite;
-
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-10px);
-    }
-  }
-  @keyframes pulse-subtle {
-    0%,
-    100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0.8;
-    }
-  }
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  @keyframes meteor {
-    0% {
-      transform: rotate(215deg) translateX(0);
-      opacity: 1;
-    }
-    70% {
-      opacity: 1;
-    }
-    100% {
-      transform: rotate(215deg) translateX(-500px);
-      opacity: 0;
-    }
-  }
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--foreground));
+  --color-input: hsl(var(--input));
 }
 
 @layer base {
   :root {
-    --background: 210 40% 98%;
-    --foreground: 222 47% 11%;
+    color-scheme: light;
+    --header-height: 4.25rem;
+    --background: 225 33% 98%;
+    --hero: 230 44% 95%;
+    --section: 227 32% 95%;
+    --foreground: 229 36% 13%;
 
     --card: 0 0% 100%;
+    --muted-foreground: 226 14% 36%;
+    --secondary: 228 28% 92%;
+    --input: 226 16% 59%;
 
-    --primary: 250 47% 60%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 250 48% 47%;
+    --primary-foreground: 0 0% 100%;
 
-    --border: 214 32% 91%;
+    --border: 227 24% 88%;
+  }
+
+  @media (width >= 48rem) {
+    :root {
+      --header-height: 4.75rem;
+    }
   }
 
   .dark {
-    --background: 222 47% 4%;
-    --foreground: 213 31% 91%;
+    color-scheme: dark;
+    --background: 228 30% 8%;
+    --hero: 232 33% 11%;
+    --section: 228 28% 11%;
+    --foreground: 225 33% 94%;
 
-    --card: 222 47% 8%;
+    --card: 228 25% 14%;
+    --muted-foreground: 225 15% 76%;
+    --secondary: 230 21% 20%;
+    --input: 228 15% 50%;
 
-    --primary: 250 65% 65%;
-    --primary-foreground: 213 31% 91%;
+    --primary: 251 76% 75%;
+    --primary-foreground: 228 34% 10%;
 
-    --border: 217 33% 20%;
+    --border: 228 19% 24%;
   }
 
   * {
@@ -92,71 +66,100 @@
   }
 
   html {
-    @apply scroll-smooth;
+    scroll-padding-top: var(--header-height);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0s !important;
+    }
   }
 
   body {
     @apply bg-background text-foreground transition-colors duration-300;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
+
+  :where(a, button, input, textarea):focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 2px;
+  }
+
+  summary:focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 4px;
+  }
 }
 
 @utility container {
+  width: 100%;
+  max-width: 80rem;
   margin-inline: auto;
-  padding-inline: 2rem;
+  padding-inline: 1rem;
 
-  @media (width >= 640px) {
-    max-width: 640px;
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
   }
-  @media (width >= 768px) {
-    max-width: 768px;
-  }
-  @media (width >= 1024px) {
-    max-width: 1024px;
-  }
-  @media (width >= 1280px) {
-    max-width: 1280px;
-  }
-  @media (width >= 1400px) {
-    max-width: 1400px;
+  @media (width >= 64rem) {
+    padding-inline: 3rem;
   }
 }
 
-@utility text-glow {
-  @apply relative;
-  text-shadow: 0 0 10px rgba(167, 139, 250, 0.5);
+@utility section-spacing {
+  @apply py-16 sm:py-20 lg:py-26 2xl:py-30;
+}
+
+@utility section-title {
+  @apply text-3xl leading-[1.08] font-semibold tracking-[-0.035em] sm:text-4xl lg:text-5xl;
+}
+
+@utility icon-button {
+  @apply inline-flex size-11 shrink-0 items-center justify-center rounded-xl border bg-card text-foreground transition-colors hover:bg-secondary;
 }
 
 @utility card-hover {
-  @apply transition-transform duration-300 hover:scale-[1.02] hover:shadow-lg;
-}
-
-@utility gradient-border {
-  @apply relative rounded-md;
-  background: linear-gradient(to right, hsl(var(--card)), hsl(var(--card)));
-  background-clip: padding-box;
-  border: 1px solid transparent;
+  @apply transition-[translate,border-color] duration-200 motion-safe:hover:-translate-y-0.5 hover:border-primary/40;
 }
 
 @utility cosmic-button {
-  @apply px-6 py-2 rounded-full bg-primary text-primary-foreground font-medium 
-         transition-all duration-300 hover:shadow-[0_0_10px_rgba(139,92,246,0.5)]
-         hover:scale-105 active:scale-95;
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2.5 font-semibold text-primary-foreground
+         transition-[translate,background-color] duration-200 hover:bg-primary/90 motion-safe:hover:-translate-y-0.5;
 }
 
-@utility star {
-  @apply absolute rounded-full bg-white;
-  box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.4);
+@utility secondary-button {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border bg-card px-5 py-2.5 font-semibold text-foreground
+         transition-colors enabled:hover:bg-secondary;
 }
 
-@utility meteor {
-  @apply absolute bg-linear-to-r from-white via-white to-transparent rounded-full;
-  box-shadow: 0 0 10px 5px rgba(255, 255, 255, 0.3);
+@utility form-field {
+  @apply w-full rounded-xl border border-input bg-background px-4 py-3 text-foreground placeholder:text-muted-foreground transition-colors hover:border-primary/60;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy {
+    animation: hero-enter 380ms ease-out both;
+  }
+
+  @keyframes hero-enter {
+    from {
+      transform: translateY(0.375rem);
+      opacity: 0.86;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
 }
 
 #root {
-  max-width: 100%;
-  margin: 0 auto;
-  padding: 0;
   text-align: center;
 }

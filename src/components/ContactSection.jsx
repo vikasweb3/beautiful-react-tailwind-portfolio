@@ -1,14 +1,13 @@
 import {
+  Github,
   Instagram,
   Linkedin,
   Mail,
   MapPin,
   Phone,
   Send,
-  Twitch,
   Twitter,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
@@ -50,90 +49,107 @@ export const ContactSection = () => {
 };
 
   return (
-    <section id="contact" className="py-24 px-4 relative bg-secondary/30">
-      <div className="container mx-auto max-w-5xl">
-        <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">
-          Get In <span className="text-primary"> Touch</span>
-        </h2>
+    <section id="contact" tabIndex={-1} aria-labelledby="contact-title" className="section-spacing relative bg-section text-left">
+      <div className="container">
+        <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-2 lg:gap-16 xl:gap-20">
+          <div className="min-w-0">
+            <h2 id="contact-title" className="section-title">Get In Touch</h2>
+            <p className="mt-4 max-w-md leading-relaxed text-muted-foreground sm:text-lg">
+              Have a project in mind or want to collaborate? Feel free to reach out.
+              I&apos;m always open to discussing new opportunities.
+            </p>
 
-        <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-          Have a project in mind or want to collaborate? Feel free to reach out.
-          I'm always open to discussing new opportunities.
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-          <div className="space-y-8">
-            <h3 className="text-2xl font-semibold mb-6">
-              {" "}
+            <h3 className="mt-8 mb-4 text-lg font-semibold sm:mt-10">
               Contact Information
             </h3>
 
-            <div className="space-y-6 justify-center">
-              <div className="flex items-start space-x-4">
-                <div className="p-3 rounded-full bg-primary/10">
-                  <Mail className="h-6 w-6 text-primary" />{" "}
+            <div className="space-y-5">
+              <div className="flex items-start gap-3.5">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <Mail size={19} aria-hidden="true" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <h4 className="font-medium"> Email</h4>
                   <a
-                    href="mailto:hello@gmail.com"
-                    className="text-muted-foreground hover:text-primary transition-colors"
+                    href="mailto:vikascoderr@gmail.com"
+                    className="wrap-anywhere text-muted-foreground transition-colors hover:text-primary"
                   >
                     vikascoderr@gmail.com
                   </a>
                 </div>
               </div>
-              <div className="flex items-start space-x-4">
-                <div className="p-3 rounded-full bg-primary/10">
-                  <Phone className="h-6 w-6 text-primary" />{" "}
+              <div className="flex items-start gap-3.5">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <Phone size={19} aria-hidden="true" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <h4 className="font-medium"> Phone</h4>
                   <a
-                    href="tel:+11234567890"
-                    className="text-muted-foreground hover:text-primary transition-colors"
+                    href="tel:+918510819897"
+                    className="wrap-anywhere text-muted-foreground transition-colors hover:text-primary"
                   >
                     +91 8510819897
                   </a>
                 </div>
               </div>
-              <div className="flex items-start space-x-4">
-                <div className="p-3 rounded-full bg-primary/10">
-                  <MapPin className="h-6 w-6 text-primary" />{" "}
+              <div className="flex items-start gap-3.5">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <MapPin size={19} aria-hidden="true" />
                 </div>
                 <div>
                   <h4 className="font-medium"> Location</h4>
-                  <a className="text-muted-foreground hover:text-primary transition-colors">
+                  <span className="text-muted-foreground">
                     Delhi
-                  </a>
+                  </span>
                 </div>
               </div>
             </div>
 
-            <div className="pt-8">
+            <div className="mt-8">
               <h4 className="font-medium mb-4"> Connect With Me</h4>
-              <div className="flex space-x-4 justify-center">
-                <a href="https://www.linkedin.com/in/vikas-b34397382/" target="_blank">
-                  <Linkedin />
+              <div className="flex flex-wrap gap-2">
+                <a
+                  className="icon-button"
+                  aria-label="GitHub"
+                  href="https://github.com/vikasweb3"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Github aria-hidden="true" />
                 </a>
-                <a href="https://x.com/Vikas_WB3" target="_blank">
-                  <Twitter />
+                <a
+                  className="icon-button"
+                  aria-label="LinkedIn"
+                  href="https://www.linkedin.com/in/vikas-b34397382/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Linkedin aria-hidden="true" />
                 </a>
-                <a href="https://www.instagram.com/vikascoder?igsh=MW84Zmk2bXZ2cWlkOQ==" target="_blank">
-                  <Instagram />
+                <a
+                  className="icon-button"
+                  aria-label="X"
+                  href="https://x.com/Vikas_WB3"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Twitter aria-hidden="true" />
                 </a>
-                {/* <a href="#" target="_blank">
-                  <Twitch />
-                </a> */}
+                <a
+                  className="icon-button"
+                  aria-label="Instagram"
+                  href="https://www.instagram.com/vikascoder?igsh=MW84Zmk2bXZ2cWlkOQ=="
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Instagram aria-hidden="true" />
+                </a>
               </div>
             </div>
           </div>
 
-          <div
-            className="bg-card p-8 rounded-lg shadow-xs"
-            // onSubmit={handleSubmit}
-          >
-            <h3 className="text-2xl font-semibold mb-6"> Send a Message</h3>
+          <div className="min-w-0 rounded-2xl border bg-card p-5 sm:p-7 lg:p-8">
+            <h3 className="mb-6 text-2xl font-semibold tracking-tight">Send a Message</h3>
 
             <form className="space-y-6" onSubmit={handleSubmit}>
               <div>
@@ -147,10 +163,10 @@ export const ContactSection = () => {
                 <input
                   type="text"
                   id="name"
-                  // name="name"
                   name="from_name"
                   required
-                  className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden foucs:ring-2 focus:ring-primary"
+                  autoComplete="name"
+                  className="form-field"
                   placeholder="Vikas..."
                 />
               </div>
@@ -168,7 +184,8 @@ export const ContactSection = () => {
                   id="email"
                   name="from_email"
                   required
-                  className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden foucs:ring-2 focus:ring-primary"
+                  autoComplete="email"
+                  className="form-field"
                   placeholder="Sher@gmail.com"
                 />
               </div>
@@ -185,7 +202,7 @@ export const ContactSection = () => {
                   id="message"
                   name="message"
                   required
-                  className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden foucs:ring-2 focus:ring-primary resize-none"
+                  className="form-field min-h-28 resize-y"
                   placeholder="Hello, I'd like to talk about..."
                 />
               </div>
@@ -193,9 +210,7 @@ export const ContactSection = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className={cn(
-                  "cosmic-button w-full flex items-center justify-center gap-2"
-                )}
+                className="cosmic-button w-full sm:w-auto"
               >
                 {isSubmitting ? "Sending..." : "Send Message"}
                 <Send size={16} />

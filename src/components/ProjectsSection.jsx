@@ -1,109 +1,152 @@
-import { ArrowRight, ExternalLink, Github } from "lucide-react";
+import { ChevronDown, ExternalLink, Github } from "lucide-react";
+import { featuredProjects } from "@/data/projects";
 
-const projects = [
-  {
-    id: 1,
-    title: "Notes App",
-    description: "A beautiful Notes app using React and Tailwind.",
-    image: "/projects/project1.png",
-    tags: ["React", "TailwindCSS",],
-    demoUrl: "https://notesappsher.netlify.app/",
-    githubUrl: "https://github.com/vikasweb3/Notes-app",
-  },
-  {
-    id: 2,
-    title: "Orbit Analytics Dashboard",
-    description:
-      "Interactive analytics dashboard with data visualization and filtering capabilities.",
-    image: "/projects/project2.png",
-    tags: ["React", "TailwindCSS"],
-    demoUrl: "https://uiprojext.netlify.app/",
-    githubUrl: "https://github.com/vikasweb3/UI-project",
-  },
-  {
-    id: 3,
-    title: "E-commerce Platform",
-    description:
-      "Full-featured e-commerce platform with user authentication and payment processing.",
-    image: "/projects/project3.png",
-    tags: ["React", "CSS"],
-    demoUrl: "https://firstecommerc.netlify.app/",
-    githubUrl: "https://github.com/vikasweb3/react-ecommerce1",
-  },
+const linkTypes = [
+  { key: "demo", label: "Live Demo", icon: ExternalLink },
+  { key: "source", label: "Source Code", icon: Github },
 ];
+
+function getExternalUrl(value) {
+  if (!value) return null;
+
+  try {
+    const url = new URL(value);
+    return ["https:", "http:"].includes(url.protocol) ? url.href : null;
+  } catch {
+    return null;
+  }
+}
 
 export const ProjectsSection = () => {
   return (
-    <section id="projects" className="py-24 px-4 relative">
-      <div className="container mx-auto max-w-5xl">
-        <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">
-          {" "}
-          Featured <span className="text-primary"> Projects </span>
+    <section id="projects" tabIndex={-1} aria-labelledby="projects-title" className="section-spacing relative bg-background text-left">
+      <div className="container">
+        <h2 id="projects-title" className="section-title mb-9 sm:mb-12">
+          Featured Projects
         </h2>
 
-        <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-          Here are some of my recent projects. Each project was carefully
-          crafted with attention to detail, performance, and user experience.
-        </p>
+        <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-2 xl:gap-8">
+          {featuredProjects.map((project) => {
+            const PreviewIcon = project.previewIcon;
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project, key) => (
-            <div
-              key={key}
-              className="group bg-card rounded-lg overflow-hidden shadow-xs card-hover"
-            >
-              <div className="h-48 overflow-hidden">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-              </div>
-
-              <div className="p-6">
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tags.map((tag) => (
-                    <span className="px-2 py-1 text-xs font-medium border rounded-full bg-secondary text-secondary-foreground">
-                      {tag}
-                    </span>
-                  ))}
+            return (
+              <article
+                key={project.id}
+                aria-labelledby={`${project.id}-title`}
+                className="card-hover flex min-w-0 flex-col overflow-hidden rounded-2xl border bg-card"
+              >
+                <div className="aspect-[5/2] min-h-40 overflow-hidden border-b bg-section">
+                  {project.image ? (
+                    <img
+                      src={project.image.src}
+                      alt={project.image.alt}
+                      loading="lazy"
+                      className="size-full object-cover"
+                    />
+                  ) : (
+                    <div className="flex size-full flex-col items-center justify-center gap-3 p-5">
+                      <span className="flex size-14 items-center justify-center rounded-2xl bg-primary/10 text-primary sm:size-16">
+                        <PreviewIcon size={27} aria-hidden="true" />
+                      </span>
+                      <p className="text-sm font-medium text-muted-foreground">Screenshot pending</p>
+                    </div>
+                  )}
                 </div>
 
-                <h3 className="text-xl font-semibold mb-1"> {project.title}</h3>
-                <p className="text-muted-foreground text-sm mb-4">
-                  {project.description}
-                </p>
-                <div className="flex justify-between items-center">
-                  <div className="flex space-x-3">
-                    <a
-                      href={project.demoUrl}
-                      target="_blank"
-                      className="text-foreground/80 hover:text-primary transition-colors duration-300"
-                    >
-                      <ExternalLink size={20} />
-                    </a>
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      className="text-foreground/80 hover:text-primary transition-colors duration-300"
-                    >
-                      <Github size={20} />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+                <div className="space-y-6 p-5 sm:p-6 xl:p-8">
+                  <header>
+                    <div className="mb-2.5 flex flex-wrap items-center gap-x-3 gap-y-2">
+                      <p className="text-sm font-medium text-muted-foreground">{project.category}</p>
+                      {project.status && (
+                        <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">
+                          {project.status}
+                        </span>
+                      )}
+                    </div>
+                    <h3 id={`${project.id}-title`} className="text-2xl leading-tight font-semibold tracking-[-0.035em] xl:text-3xl">
+                      {project.name}
+                    </h3>
+                    <p className="mt-3 max-w-prose leading-relaxed text-muted-foreground">
+                      {project.description}
+                    </p>
+                  </header>
 
-        <div className="text-center mt-12">
-          <a
-            className="cosmic-button w-fit flex items-center mx-auto gap-2"
-            target="_blank"
-            href="https://github.com/vikasweb3"
-          >
-            Check My Github <ArrowRight size={16} />
-          </a>
+                  {project.technologies.length > 0 && (
+                    <div>
+                      <h4 className="mb-2.5 text-sm font-semibold">Technology stack</h4>
+                      <ul className="flex flex-wrap gap-2">
+                        {project.technologies.map((technology) => (
+                          <li key={technology} className="rounded-md bg-secondary/70 px-2.5 py-1.5 text-sm leading-snug font-medium">
+                            {technology}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {project.progress && (
+                    <details className="group border-t pt-5 text-sm">
+                      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-lg bg-section px-3 font-semibold transition-colors hover:bg-secondary [&::-webkit-details-marker]:hidden">
+                        Development details
+                        <ChevronDown size={17} aria-hidden="true" className="shrink-0 text-primary transition-transform group-open:rotate-180" />
+                      </summary>
+                      <div className="mt-4 space-y-4">
+                        <div>
+                          <h4 className="font-semibold">Implemented functionality</h4>
+                          {project.progress.implemented.length > 0 ? (
+                            <ul className="mt-2 list-disc space-y-1 ps-4 text-muted-foreground">
+                              {project.progress.implemented.map((item) => <li key={item}>{item}</li>)}
+                            </ul>
+                          ) : (
+                            <p className="mt-1 text-muted-foreground">
+                              Implementation details pending confirmation.
+                            </p>
+                          )}
+                        </div>
+                        {project.progress.planned.length > 0 && (
+                          <div>
+                            <h4 className="font-semibold">Planned technical work</h4>
+                            <ul className="mt-2 grid list-disc gap-x-6 gap-y-1 ps-4 text-muted-foreground xl:grid-cols-2">
+                              {project.progress.planned.map((item) => <li key={item}>{item}</li>)}
+                            </ul>
+                          </div>
+                        )}
+                      </div>
+                    </details>
+                  )}
+                </div>
+
+                <dl className="mt-auto grid grid-cols-2 gap-x-3 gap-y-2 border-t bg-section/55 px-5 py-5 text-sm sm:px-6 xl:px-8">
+                  {linkTypes.map(({ key, label, icon: Icon }) => {
+                    const link = project.links[key];
+                    const url = getExternalUrl(link.url);
+
+                    return (
+                      <div key={key}>
+                        <dt className="font-semibold">{label}</dt>
+                        <dd className="mt-1 text-muted-foreground">
+                          {url ? (
+                            <a
+                              href={url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`Open ${label.toLowerCase()} for ${project.name} (opens in a new tab)`}
+                              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border bg-card px-3 font-semibold text-primary transition-colors hover:bg-secondary"
+                            >
+                              Open {label.toLowerCase()}
+                              <Icon size={15} aria-hidden="true" />
+                            </a>
+                          ) : (
+                            link.availability
+                          )}
+                        </dd>
+                      </div>
+                    );
+                  })}
+                </dl>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

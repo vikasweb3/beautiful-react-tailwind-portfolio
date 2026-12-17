@@ -1,4 +1,5 @@
 import * as React from "react";
+import PropTypes from "prop-types";
 import * as ToastPrimitives from "@radix-ui/react-toast";
 import { cva } from "class-variance-authority";
 import { X } from "lucide-react";
@@ -17,6 +18,9 @@ const ToastViewport = React.forwardRef(({ className, ...props }, ref) => (
     {...props}
   />
 ));
+ToastViewport.propTypes = {
+  className: PropTypes.string,
+};
 ToastViewport.displayName = ToastPrimitives.Viewport.displayName;
 
 const toastVariants = cva(
@@ -44,6 +48,10 @@ const Toast = React.forwardRef(({ className, variant, ...props }, ref) => {
     />
   );
 });
+Toast.propTypes = {
+  className: PropTypes.string,
+  variant: PropTypes.oneOf(["default", "destructive"]),
+};
 Toast.displayName = ToastPrimitives.Root.displayName;
 
 const ToastAction = React.forwardRef(({ className, ...props }, ref) => (
@@ -56,6 +64,9 @@ const ToastAction = React.forwardRef(({ className, ...props }, ref) => (
     {...props}
   />
 ));
+ToastAction.propTypes = {
+  className: PropTypes.string,
+};
 ToastAction.displayName = ToastPrimitives.Action.displayName;
 
 const ToastClose = React.forwardRef(({ className, ...props }, ref) => (
@@ -71,6 +82,9 @@ const ToastClose = React.forwardRef(({ className, ...props }, ref) => (
     <X className="h-4 w-4" />
   </ToastPrimitives.Close>
 ));
+ToastClose.propTypes = {
+  className: PropTypes.string,
+};
 ToastClose.displayName = ToastPrimitives.Close.displayName;
 
 const ToastTitle = React.forwardRef(({ className, ...props }, ref) => (
@@ -80,6 +94,9 @@ const ToastTitle = React.forwardRef(({ className, ...props }, ref) => (
     {...props}
   />
 ));
+ToastTitle.propTypes = {
+  className: PropTypes.string,
+};
 ToastTitle.displayName = ToastPrimitives.Title.displayName;
 
 const ToastDescription = React.forwardRef(({ className, ...props }, ref) => (
@@ -89,6 +106,9 @@ const ToastDescription = React.forwardRef(({ className, ...props }, ref) => (
     {...props}
   />
 ));
+ToastDescription.propTypes = {
+  className: PropTypes.string,
+};
 ToastDescription.displayName = ToastPrimitives.Description.displayName;
 
 export {
